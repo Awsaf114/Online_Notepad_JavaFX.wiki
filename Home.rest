@@ -1,0 +1,72 @@
+Welcome to the Online_Notepad_JavaFX wiki!
+
+
+
+	Term project report
+CSE 108
+
+Collaborative notepad & file sharing drive
+
+
+
+Submitted By:
+
+Md Awsaf Alam 
+Id : 1505114
+
+Project Advisor:
+
+Tanmoy Sen
+Lecturer , Department of CSE BUET
+
+
+
+In this project I have tried to include as many features of google drive as possible with a smooth and friendly user interface. 
+
+Firstly I have added a loading screen when the app is opened , to give the feel of a real windows application. During this loading, a directory name  “My Drive”  is created in the User’s C drive which will store all of the user’s downloaded files.  Next ,  a login window is opened 
+
+If the user is already registered , he can directly login . In this case , a request will be sent to the server, and his username and password will be checked against the database, and will return true or false accordingly. Otherwise, the user has to register before he logs in. 
+The registration page is made as simple as possible, but it is checked that every field is entered before the user logs in . 
+
+Here ,  field is not entered so, registration is not accepted, also, passwords in both fields must match, otherwise registration won’t be accepted.
+After every registration,  a folder is created in the server for each user. The folder name is the username. So, each username in the software must be unique, and thus is checked before every registration. 
+The folder contains 2 files, sharedtome.txt and sharedwith.txt. When  sharing different files, information is updated in these files. Later, these files can be parsed, to find what files the user has access to . this is very important in case of syncronization.
+
+
+
+
+Home Screen
+
+The home screen contains a lot of features, including a sliding navigation bar, table and search bar
+All the icons are clickable, and all the other  functions are described later. CSS was applied to make the GUI better, also, a github framework jpheonix was used, which provided different material design graphics, used in this project.
+Now, after registering , user can choose to upload files either by drag and drop or by file chooser
+
+In File chooser he can browse file and share with other users. And then there is an option to upload files, and which is copied byte by byte to the server, and stored in the user folder.
+
+
+This is then added to the table view
+
+There are also several options after that
+
+
+Only text or ,media files can be opened. The user can also download or delete, he can change access any time as well.  The options menu appears on right click, and and any document will open on left click. When download is clicked, all files will downloaded to the “My Drive” folder of the C drive. 
+There is also logout option on the top of the screen, and in the sliding navigation bar, there is an option to register a new account. There is also an HTML Creator which will display html text, and and this can be copied and put into an html file
+Whenever user wants to create a new text file, he will click a new doc icon, this will open a prompt window to input the docname, and users shared to. This sends a request to the server, and creates a file in the server under that user’s folder, and edits the sharedtome.txt file of all the other shared users
+If the user already has a file in that same name, server will not allow user to open another file in the exact same name. But the table can show several files of same names, but they must belong to different owners. When a new doc is opened, and edited, each character typed is sent to the server instantly, and is written in the file, and also sent through the network to other shared users. There is a separate thread for each user in the server, so each client can works with different files simultaneously, and the server will work perfectly fine. Also, when a user edits a document, the other shared user can see the changes instantly, just like in google docs. 
+
+In this way, many different users can be synced in real time, and this is done by matching shared users with a hashmap, and then writing to them directly. When a file is shared, it will appear in the other user’s table view, and the owner name and details will be mentioned.
+There is also a built in media player for playing media files uploaded by the  user
+
+Also, the search bar in the Tableview allows to sort the table view dynamically, and allows to easily search files, when there are many files in the drive
+
+
+
+Autocomplete option for the user, which will provide options in the search bar, and user can find any file easily. 
+
+Conclusion
+Overall it was a really fun project to work with, it help in learning a complete object oriented approach, and learning new things in java. In the future, I’d like to implement this project in a larger scale  so that one user can edit multiple documents at the same time. During this project i used the derby database, java’s mail API and also a graphics library from github called jpheonix, and learned a lot from it. MAin challenge for me was syncing all the users with the server in real time, and developing an efficient algorithm for it. 
+
+Project link is given below:
+
+https://drive.google.com/file/d/0B8h7zC8O2vIlWTZtdEhnVE13dGc/view?usp=sharing
+
